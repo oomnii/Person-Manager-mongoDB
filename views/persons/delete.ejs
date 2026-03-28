@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<section class="card delete-card">
+  <h1>Delete Person</h1>
+  <p class="muted">Please confirm before deleting this record.</p>
+
+  <div class="summary-box">
+    <p><strong>Name:</strong> <%= person.name %></p>
+    <p><strong>Age:</strong> <%= person.age %></p>
+    <p><strong>Gender:</strong> <%= person.gender %></p>
+    <p><strong>Mobile Number:</strong> <%= person.mobileNumber %></p>
+  </div>
+
+  <form action="/person/<%= person._id %>?_method=DELETE" method="POST" class="delete-form">
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="/person" class="btn btn-secondary">Cancel</a>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

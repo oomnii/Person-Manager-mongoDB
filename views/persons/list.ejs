@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<section class="page-head">
+  <div>
+    <h1>List of People</h1>
+    <p class="muted">Simple Node.js + MongoDB CRUD application.</p>
+  </div>
+  <a href="/person/new" class="btn btn-primary">Add New Person</a>
+</section>
+
+<section class="card table-card">
+  <% if (persons.length === 0) { %>
+    <div class="empty-state">
+      <h2>No people found</h2>
+      <p class="muted">Start by creating your first person record.</p>
+      <a href="/person/new" class="btn btn-primary">Create Person</a>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Mobile Number</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% persons.forEach((person) => { %>
+            <tr>
+              <td><%= person.name %></td>
+              <td><%= person.age %></td>
+              <td><%= person.gender %></td>
+              <td><%= person.mobileNumber %></td>
+              <td>
+                <div class="action-group">
+                  <a href="/person/<%= person._id %>/edit" class="btn btn-secondary btn-small">Edit</a>
+                  <a href="/person/<%= person._id %>/delete" class="btn btn-danger btn-small">Delete</a>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

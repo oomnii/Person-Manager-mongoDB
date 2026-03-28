@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Person Manager - A simple Node.js and MongoDB CRUD application to manage people records." />
+  <title>Person Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/person" class="brand">Person Manager</a>
+      <nav>
+        <a href="/person" class="nav-link <%= currentPath === '/person' ? 'active' : '' %>">All People</a>
+        <a href="/person/new" class="nav-link <%= currentPath === '/person/new' ? 'active' : '' %>">Add Person</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container page-content">

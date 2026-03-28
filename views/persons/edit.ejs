@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<section class="card form-card">
+  <h1>Edit Person</h1>
+  <p class="muted">Update the selected person record.</p>
+
+  <% if (errors.length > 0) { %>
+    <div class="alert">
+      <ul>
+        <% errors.forEach((error) => { %>
+          <li><%= error %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/person/<%= person._id %>?_method=PUT" method="POST" class="person-form">
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" value="<%= person.name %>" placeholder="Enter name" required />
+    </label>
+
+    <label>
+      <span>Age</span>
+      <input type="number" name="age" value="<%= person.age %>" placeholder="Enter age" min="0" max="150" required />
+    </label>
+
+    <label>
+      <span>Gender</span>
+      <select name="gender" required>
+        <option value="">Select gender</option>
+        <option value="Male" <%= person.gender === 'Male' ? 'selected' : '' %>>Male</option>
+        <option value="Female" <%= person.gender === 'Female' ? 'selected' : '' %>>Female</option>
+        <option value="Other" <%= person.gender === 'Other' ? 'selected' : '' %>>Other</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Mobile Number</span>
+      <input type="text" name="mobileNumber" value="<%= person.mobileNumber %>" placeholder="10-digit mobile number" maxlength="10" pattern="\d{10}" required />
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Update Person</button>
+      <a href="/person" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

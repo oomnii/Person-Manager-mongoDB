@@ -1,0 +1,475 @@
+/* ===========================
+   CSS Custom Properties
+=========================== */
+:root {
+  --green-1: #84B179;
+  --green-2: #A2CB8B;
+  --green-3: #C7EABB;
+  --green-4: #E8F5BD;
+  --text: #2f4330;
+  --text-muted: #5f7660;
+  --white: #ffffff;
+  --danger: #b95050;
+  --danger-bg: #fff3f3;
+  --danger-border: #eab5b5;
+  --danger-text: #8f2b2b;
+  --shadow: 0 12px 30px rgba(47, 67, 48, 0.12);
+  --shadow-sm: 0 4px 12px rgba(47, 67, 48, 0.08);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --border: rgba(132, 177, 121, 0.28);
+  --transition: 0.18s ease;
+}
+
+/* ===========================
+   Reset & Base
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: linear-gradient(160deg, #f5fded 0%, #e8f5bd 40%, #f9fff1 100%);
+  min-height: 100vh;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+}
+
+/* ===========================
+   Layout
+=========================== */
+.container {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+main.page-content {
+  flex: 1;
+}
+
+/* ===========================
+   Header / Nav
+=========================== */
+.site-header {
+  background: var(--green-1);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.brand {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.brand:hover {
+  opacity: 0.9;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ===========================
+   Page Content
+=========================== */
+.page-content {
+  padding: 36px 0 56px;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-head h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  line-height: 1.3;
+}
+
+p {
+  margin-top: 0;
+}
+
+/* ===========================
+   Cards
+=========================== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.table-card,
+.form-card,
+.delete-card,
+.center-card {
+  border: 1px solid var(--border);
+}
+
+.form-card,
+.delete-card {
+  max-width: 600px;
+}
+
+/* ===========================
+   Table
+=========================== */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+}
+
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+.table-card th,
+.table-card td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6f0df;
+}
+
+.table-card tbody tr {
+  transition: background var(--transition);
+}
+
+.table-card tbody tr:hover {
+  background: #f7fcf2;
+}
+
+.table-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-card thead th {
+  background: var(--green-4);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+/* ===========================
+   Helpers
+=========================== */
+.muted {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 11px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-small {
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background: var(--green-1);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #78a46d;
+}
+
+.btn-secondary {
+  background: var(--green-3);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: #b4dfaa;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: #a44545;
+}
+
+/* ===========================
+   Action Group
+=========================== */
+.action-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===========================
+   Empty State
+=========================== */
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.empty-state h2 {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.empty-state .muted {
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   Forms
+=========================== */
+.person-form {
+  display: grid;
+  gap: 18px;
+}
+
+.person-form label {
+  display: grid;
+  gap: 6px;
+}
+
+.person-form span {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+input,
+select {
+  width: 100%;
+  border: 1.5px solid #cfe3c3;
+  background: #fcfff7;
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input::placeholder {
+  color: #a8c0a3;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green-1);
+  box-shadow: 0 0 0 4px rgba(132, 177, 121, 0.18);
+  background: var(--white);
+}
+
+.form-actions,
+.delete-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* ===========================
+   Alert / Errors
+=========================== */
+.alert {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.alert ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.alert li {
+  margin-bottom: 4px;
+}
+
+.alert li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================
+   Summary Box (Delete page)
+=========================== */
+.summary-box {
+  background: var(--green-4);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  margin: 18px 0 24px;
+}
+
+.summary-box p {
+  margin: 0 0 8px;
+}
+
+.summary-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================
+   Center Card (Error page)
+=========================== */
+.center-card {
+  text-align: center;
+  max-width: 560px;
+  margin: 64px auto;
+  padding: 40px 32px;
+}
+
+.center-card h1 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+/* ===========================
+   Footer
+=========================== */
+.site-footer {
+  background: var(--green-1);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 18px 0;
+  margin-top: auto;
+  font-size: 0.875rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  opacity: 0.85;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 700px) {
+  .nav-wrap,
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .container {
+    width: min(100% - 22px, 1100px);
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .page-head h1 {
+    font-size: 1.4rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+}
