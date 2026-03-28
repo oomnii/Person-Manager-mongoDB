@@ -13,22 +13,22 @@ A full-featured CRUD web application built with **Node.js**, **Express 5**, **Mo
 
 ## Tech Stack
 
-| Layer      | Technology             |
-|------------|------------------------|
-| Runtime    | Node.js                |
-| Framework  | Express 5.x            |
-| Database   | MongoDB + Mongoose 9.x |
-| Templating | EJS 5.x                |
+| Layer      | Technology               |
+| ---------- | ------------------------ |
+| Runtime    | Node.js                  |
+| Framework  | Express 5.x              |
+| Database   | MongoDB + Mongoose 9.x   |
+| Templating | EJS 5.x                  |
 | Styling    | Vanilla CSS (Inter font) |
 
 ## Person Fields
 
-| Field         | Type   | Validation                      |
-|---------------|--------|---------------------------------|
-| Name          | String | Required, max 100 chars         |
-| Age           | Number | Required, 0–150                 |
+| Field         | Type   | Validation                         |
+| ------------- | ------ | ---------------------------------- |
+| Name          | String | Required, max 100 chars            |
+| Age           | Number | Required, 0–150                    |
 | Gender        | String | Required, one of Male/Female/Other |
-| Mobile Number | String | Required, exactly 10 digits     |
+| Mobile Number | String | Required, exactly 10 digits        |
 
 ## Project Structure
 
@@ -59,6 +59,24 @@ person-manager-mongoDB/
 ├── README.md
 └── server.js              # App entry point
 ```
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](Images/1.png)
+
+### Create Person
+
+![Create Person](Images/2.png)
+
+### Edit Person
+
+![Edit Person](Images/3.png)
+
+### Database
+
+![Database](Images/4.png)
 
 ## Getting Started
 
@@ -132,21 +150,21 @@ MONGODB_URI=mongodb://127.0.0.1:27017/person_manager
 
 ### Pages
 
-| Method | Route                  | Description              |
-|--------|------------------------|--------------------------|
-| GET    | `/`                    | Redirects to `/person`   |
-| GET    | `/person`              | List all people          |
-| GET    | `/person/new`          | New person form          |
-| GET    | `/person/:id/edit`     | Edit person form         |
-| GET    | `/person/:id/delete`   | Delete confirmation page |
+| Method | Route                | Description              |
+| ------ | -------------------- | ------------------------ |
+| GET    | `/`                  | Redirects to `/person`   |
+| GET    | `/person`            | List all people          |
+| GET    | `/person/new`        | New person form          |
+| GET    | `/person/:id/edit`   | Edit person form         |
+| GET    | `/person/:id/delete` | Delete confirmation page |
 
 ### CRUD Actions
 
-| Method | Route            | Description     |
-|--------|------------------|-----------------|
-| POST   | `/person`        | Create person   |
-| PUT    | `/person/:id`    | Update person   |
-| DELETE | `/person/:id`    | Delete person   |
+| Method | Route         | Description   |
+| ------ | ------------- | ------------- |
+| POST   | `/person`     | Create person |
+| PUT    | `/person/:id` | Update person |
+| DELETE | `/person/:id` | Delete person |
 
 > PUT and DELETE are sent via HTML forms using the `method-override` middleware (`?_method=PUT` / `?_method=DELETE`).
 
